@@ -1,0 +1,32 @@
+# General
+.DS_Store
+Thumbs.db
+*.log
+
+# Editor directories and files
+.idea
+.vscode/
+*.swp
+*.swo
+
+# ------------------------------
+# BACKEND (Django + Python)
+# ------------------------------
+backend/venv/
+backend/.env
+backend/db.sqlite3
+backend/__pycache__/
+backend/*.pyc
+backend/media/
+backend/static/
+backend/staticfiles/
+
+# ------------------------------
+# FRONTEND (Angular + Node)
+# ------------------------------
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/.editorconfig
+frontend/.cache/
+frontend/tmp/

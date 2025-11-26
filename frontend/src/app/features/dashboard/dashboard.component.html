@@ -1,0 +1,73 @@
+<div class="dashboard-container">
+  <div class="max-width-wrapper">
+    <header>
+      <h1>VERA NEWS <span class="beta-tag">BETA</span></h1>
+      <p>Personalized Daily Intelligence Briefing</p>
+    </header>
+
+    <div class="grid-layout">
+      <!-- Input Section -->
+      <div class="panel input-section">
+        <h2>Mission Parameters</h2>
+
+        <div class="input-group">
+          <input type="text" [(ngModel)]="topicsInput" (keyup.enter)="addTopic()"
+            placeholder="Enter topic (e.g., 'SpaceX', 'AI')">
+          <button (click)="addTopic()" class="btn-add">+</button>
+        </div>
+
+        <div class="tags-container">
+          <span *ngFor="let topic of topics; let i = index" class="tag">
+            {{ topic }}
+            <button (click)="removeTopic(i)" class="btn-remove">×</button>
+          </span>
+        </div>
+
+        <button (click)="generateBriefing()" [disabled]="topics.length === 0 || isLoading" class="btn-generate">
+          {{ isLoading ? 'Initializing Sequence...' : 'Generate Briefing' }}
+        </button>
+
+        <div *ngIf="error" class="error-msg">
+          ⚠ ERROR: {{ error }}
+        </div>
+      </div>
+
+      <!-- Output Section -->
+      <div class="output-section">
+        <!-- Player -->
+        <div *ngIf="briefing" class="panel audio-panel animate-fade-in">
+          <h2>Audio Feed</h2>
+          <audio controls [src]="briefing.audio_url"></audio>
+          <p class="meta-id">ID: {{ briefing.created_at | date:'medium' }}</p>
+        </div>
+
+        <!-- Citations -->
+        <div *ngIf="briefing && briefing.citations.length > 0" class="panel citations-panel animate-fade-in">
+          <h2>Verified Sources</h2>
+          <ul>
+            <li *ngFor="let citation of briefing.citations">
+              <span class="bullet">➤</span>
+              <div>
+                <a [href]="citation.url" target="_blank">
+                  {{ citation.source || 'Unknown Source' }}
+                </a>
+                <p>{{ citation.url }}</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Placeholder when empty -->
+        <div *ngIf="!briefing && !isLoading" class="placeholder">
+          <p>Awaiting Input...</p>
+        </div>
+
+        <!-- Loading State -->
+        <div *ngIf="isLoading" class="loading-state">
+          <div class="spinner"></div>
+          <p>Processing Intelligence...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

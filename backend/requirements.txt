@@ -1,0 +1,10 @@
+django
+djangorestframework
+langgraph
+langchain
+langchain-anthropic
+selenium
+beautifulsoup4
+requests
+django-cors-headers
+python-dotenv
